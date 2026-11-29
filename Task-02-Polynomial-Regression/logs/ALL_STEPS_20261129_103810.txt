@@ -1,0 +1,742 @@
+[2026-11-29 10:38:10] ===== STEP 00_infrastructure =====
+Run id: 20261129_103810
+Project folder: /content/drive/MyDrive/CVE_PolyReg_Combined
+Window: 2017-01 -> 2024-12 | raw file years: 2016-2024 | Part B years: 2019-2024
+Log folder: /content/drive/MyDrive/CVE_PolyReg_Combined/logs
+Master log: /content/drive/MyDrive/CVE_PolyReg_Combined/logs/ALL_STEPS_20261129_103810.txt
+
+[2026-11-29 10:38:10] ===== STEP 01_environment START =====
+Python: 3.13.18 | Linux-6.6.159+-x86_64-with-glibc2.39
+  numpy       2.4.6
+  pandas      2.2.3
+  scipy       1.16.3
+  sklearn     1.6.1
+  matplotlib  3.10.0
+  ijson       3.6.0
+Running in Colab: True
+PROJECT_DIR: /content/drive/MyDrive/CVE_PolyReg_Combined
+RAW_DIR    : /content/drive/MyDrive/CVE_PolyReg_Combined/data/raw
+PROC_DIR   : /content/drive/MyDrive/CVE_PolyReg_Combined/data/processed
+LOG_DIR    : /content/drive/MyDrive/CVE_PolyReg_Combined/logs
+FIRST_FILE_YEAR / LAST_FILE_YEAR: 2016 / 2024
+WINDOW_START / WINDOW_END: 2017-01 / 2024-12
+Read-only raw source: /content/drive/MyDrive/CVSS_PolyReg_Final/data/raw | exists: True
+Read-only raw source: /content/drive/MyDrive/CVSS_Polynomial_Regression/data/raw | exists: True
+[2026-11-29 10:38:12] ===== STEP 01_environment END | status=OK | 2.4s =====
+
+
+[2026-11-29 10:38:13] ===== STEP 02_helpers START =====
+helpers defined: describe_bar_figure, describe_rmse_vs_degree, describe_selection, draw_bar_figure
+[2026-11-29 10:38:13] ===== STEP 02_helpers END | status=OK | 0.0s =====
+
+
+[2026-11-29 10:38:13] ===== STEP 03_raw_data START =====
+2016: present       4.93 MB
+2017: present       7.35 MB
+2018: present       7.89 MB
+2019: present       9.73 MB
+2020: present      13.37 MB
+2021: present      16.09 MB
+2022: present      17.61 MB
+2023: present      19.39 MB
+2024: present      24.02 MB
+[2026-11-29 10:38:13] ===== STEP 03_raw_data END | status=OK | 0.0s =====
+
+
+[2026-11-29 10:38:13] ===== STEP A0_outputs START =====
+Outputs -> /content/drive/MyDrive/CVE_PolyReg_Combined/outputs/A_monthly_cve_counts
+[2026-11-29 10:38:13] ===== STEP A0_outputs END | status=OK | 0.2s =====
+
+
+[2026-11-29 10:38:14] ===== STEP A3_count_cves START =====
+Using cached: /content/drive/MyDrive/CVE_PolyReg_Combined/data/processed/cve_monthly_counts_all.csv
+[2026-11-29 10:38:14] ===== STEP A3_count_cves END | status=OK | 0.0s =====
+
+
+[2026-11-29 10:38:14] ===== STEP A4_series_split START =====
+Points: 96 | months with zero count: 0
+Min / max / mean monthly count: 827 / 4999 / 1839.8
+
+Yearly totals inside the window:
+year
+2017    13365
+2018    15926
+2019    16282
+2020    17498
+2021    20092
+2022    24991
+2023    28531
+2024    39937
+
+First and last 3 months:
+ t      month  count
+ 0 2017-01-01   1021
+ 1 2017-02-01   1007
+ 2 2017-03-01   1155
+93 2024-10-01   3562
+94 2024-11-01   4055
+95 2024-12-01   3431
+
+Split sizes -> train 72 | validation 12 | test 12
+Saved figure: /content/drive/MyDrive/CVE_PolyReg_Combined/outputs/A_monthly_cve_counts/figures/monthly_counts_split.png
+
+[FIGURE monthly_counts_split.png] x = month, y = CVEs published that month; blue = train 2017-2022, orange = validation 2023, green = test 2024
+  train      n= 72 min=  827 (2019-02) max= 2415 (2022-12) mean=  1502.1 std=  396.5 linear slope= 14.23 CVEs/month per month
+  validation n= 12 min= 2092 (2023-02) max= 2670 (2023-10) mean=  2377.6 std=  183.0 linear slope= 30.48 CVEs/month per month
+  test       n= 12 min= 2514 (2024-09) max= 4999 (2024-05) mean=  3328.1 std=  692.5 linear slope= 37.58 CVEs/month per month
+  Mean / max monthly count per year:
+        mean   max
+year              
+2017  1113.8  1423
+2018  1327.2  2149
+2019  1356.8  1865
+2020  1458.2  2180
+2021  1674.3  2078
+2022  2082.6  2415
+2023  2377.6  2670
+2024  3328.1  4999
+  5 largest month-to-month changes: [('2024-06', -1923), ('2024-05', 1382), ('2020-05', -1167), ('2018-08', -1153), ('2024-10', 1048)]
+[2026-11-29 10:38:15] ===== STEP A4_series_split END | status=OK | 1.3s =====
+
+
+[2026-11-29 10:38:16] ===== STEP A5_models START =====
+Selected polynomial degree (lowest validation RMSE): 2
+Selected Ridge alpha (lowest validation RMSE): 31.6
+
+=== Train ===
+              Model       MSE  RMSE   MAE  MAPE     R2
+      Mean baseline  1.55e+05 393.7   330 23.34      0
+           Degree 1 6.759e+04   260 201.7 14.09 0.5639
+           Degree 2 6.136e+04 247.7 185.8    13 0.6041
+           Degree 3 5.941e+04 243.7 182.9 12.84 0.6167
+           Degree 4 5.908e+04 243.1 182.2  12.8 0.6188
+           Degree 5 5.862e+04 242.1 180.5 12.73 0.6218
+           Degree 6 5.849e+04 241.8 178.8  12.6 0.6226
+           Degree 7 5.843e+04 241.7 179.6 12.66  0.623
+           Degree 8 5.751e+04 239.8 179.2 12.66  0.629
+           Degree 9 5.602e+04 236.7   176 12.47 0.6385
+          Degree 10 5.512e+04 234.8 176.6 12.52 0.6444
+          Degree 11 5.382e+04   232 177.9 12.63 0.6528
+          Degree 12 5.135e+04 226.6 170.8 12.15 0.6687
+          Degree 13 5.127e+04 226.4 170.5  12.1 0.6692
+Ridge d=13 (a=31.6) 6.411e+04 253.2 197.4 13.95 0.5864
+
+=== Validation ===
+              Model       MSE      RMSE       MAE  MAPE         R2
+      Mean baseline 7.971e+05     892.8     875.4 36.47     -24.96
+           Degree 1     1e+05     316.3       278  11.3     -2.258
+           Degree 2 1.961e+04       140     107.3 4.557     0.3612
+           Degree 3 1.006e+05     317.2       276 11.82     -2.276
+           Degree 4   2.4e+04     154.9     119.1 5.209     0.2182
+           Degree 5 2.477e+05     497.7       394 15.86     -7.067
+           Degree 6 1.105e+06      1051     828.5 33.54     -34.98
+           Degree 7 3.323e+06      1823      1415 57.43     -107.2
+           Degree 8 2.226e+07      4718      3284 133.1     -724.1
+           Degree 9 4.899e+08 2.213e+04 1.529e+04 618.3 -1.596e+04
+          Degree 10 4.856e+07      6969      3975   158      -1581
+          Degree 11 4.561e+09 6.753e+04  4.36e+04  1752 -1.485e+05
+          Degree 12 8.369e+10 2.893e+05 1.803e+05  7222 -2.726e+06
+          Degree 13  4.05e+10 2.013e+05 1.277e+05  5122 -1.319e+06
+Ridge d=13 (a=31.6) 1.133e+05     336.5     283.5 12.34     -2.689
+
+=== Test ===
+              Model       MSE      RMSE       MAE  MAPE      R2
+      Mean baseline 3.333e+06      1826      1701 49.38   -6.58
+           Degree 1 1.236e+06      1112     899.1 24.51  -1.812
+           Degree 2 7.198e+05     848.4     604.4 15.96 -0.6372
+           Degree 3 5.956e+05     771.7     524.7  13.9 -0.3546
+           Degree 4 9.931e+05     996.5     761.8 20.31  -1.259
+           Degree 5 1.126e+06      1061     824.6 22.08   -1.56
+           Degree 6 5.586e+05     747.4     491.3 13.36 -0.2705
+           Degree 7 1.525e+06      1235     986.8 29.31  -2.469
+           Degree 8 9.708e+06      3116      2271 68.96  -21.08
+           Degree 9 1.237e+06      1112     771.3 20.31  -1.814
+          Degree 10 1.449e+08 1.204e+04      8325 244.7  -328.5
+          Degree 11 2.364e+09 4.862e+04 3.145e+04 934.4   -5376
+          Degree 12 1.208e+09 3.475e+04 2.265e+04 674.5   -2746
+          Degree 13 2.194e+09 4.684e+04 2.735e+04 797.2   -4989
+Ridge d=13 (a=31.6) 5.231e+05     723.2     488.2 13.12 -0.1897
+
+Saved: metrics_all.csv
+
+Ridge alpha search (validation RMSE): {'0.0001': 85980.78, '0.000316': 65276.35, '0.001': 58597.73, '0.00316': 52973.06, '0.01': 39531.15, '0.0316': 24211.56, '0.1': 12474.05, '0.316': 4405.31, '1': 607.53, '3.16': 2723.0, '10': 2338.13, '31.6': 336.55, '100': 2731.28, '316': 2978.66, '1e+03': 1536.66}
+
+Validation ranking of polynomial degrees (lowest RMSE first, top 5):
+   Model  RMSE   MAE  MAPE     R2
+Degree 2   140 107.3 4.557 0.3612
+Degree 4 154.9 119.1 5.209 0.2182
+Degree 1 316.3   278  11.3 -2.258
+Degree 3 317.2   276 11.82 -2.276
+Degree 5 497.7   394 15.86 -7.067
+Selected degree = 2
+[2026-11-29 10:38:18] ===== STEP A5_models END | status=OK | 2.4s =====
+
+
+[2026-11-29 10:38:18] ===== STEP A6_charts START =====
+Saved figure: /content/drive/MyDrive/CVE_PolyReg_Combined/outputs/A_monthly_cve_counts/figures/bar_metrics_validation.png
+
+[FIGURE bar_metrics_validation.png] one bar per model, one panel per metric (Validation set); error panels use a log y-axis, R2 panel is clipped to [-1, 1]
+  MSE   best: Degree 2 = 1.961e+04 | worst: Degree 12 = 8.369e+10
+  RMSE  best: Degree 2 = 140 | worst: Degree 12 = 2.893e+05
+  MAE   best: Degree 2 = 107.3 | worst: Degree 12 = 1.803e+05
+  MAPE  best: Degree 2 = 4.557 | worst: Degree 12 = 7222
+  R2    best: Degree 2 = 0.3612 | worst: Degree 12 = -2.726e+06 | bars drawn at the -1 limit (true value below -1): 13
+  baseline RMSE = 892.8; models with RMSE above the baseline: ['Degree 6', 'Degree 7', 'Degree 8', 'Degree 9', 'Degree 10', 'Degree 11', 'Degree 12', 'Degree 13']
+Saved figure: /content/drive/MyDrive/CVE_PolyReg_Combined/outputs/A_monthly_cve_counts/figures/bar_metrics_test.png
+
+[FIGURE bar_metrics_test.png] one bar per model, one panel per metric (Test set); error panels use a log y-axis, R2 panel is clipped to [-1, 1]
+  MSE   best: Ridge d=13 (a=31.6) = 5.231e+05 | worst: Degree 11 = 2.364e+09
+  RMSE  best: Ridge d=13 (a=31.6) = 723.2 | worst: Degree 11 = 4.862e+04
+  MAE   best: Ridge d=13 (a=31.6) = 488.2 | worst: Degree 11 = 3.145e+04
+  MAPE  best: Ridge d=13 (a=31.6) = 13.12 | worst: Degree 11 = 934.4
+  R2    best: Ridge d=13 (a=31.6) = -0.1897 | worst: Degree 11 = -5376 | bars drawn at the -1 limit (true value below -1): 11
+  baseline RMSE = 1826; models with RMSE above the baseline: ['Degree 8', 'Degree 10', 'Degree 11', 'Degree 12', 'Degree 13']
+Saved figure: /content/drive/MyDrive/CVE_PolyReg_Combined/outputs/A_monthly_cve_counts/figures/rmse_vs_degree.png
+
+[FIGURE rmse_vs_degree.png] x = polynomial degree, y = RMSE (log axis); lines = Train / Validation / Test; dashed vertical line = selected degree 2
+Set         Test  Train  Validation  val/train
+Degree                                        
+1           1112    260       316.3      1.217
+2          848.4  247.7         140     0.5654
+3          771.7  243.7       317.2      1.301
+4          996.5  243.1       154.9     0.6374
+5           1061  242.1       497.7      2.056
+6          747.4  241.8        1051      4.346
+7           1235  241.7        1823      7.542
+8           3116  239.8        4718      19.68
+9           1112  236.7   2.213e+04      93.51
+10     1.204e+04  234.8        6969      29.68
+11     4.862e+04    232   6.753e+04      291.1
+12     3.475e+04  226.6   2.893e+05       1277
+13     4.684e+04  226.4   2.013e+05      888.9
+  lowest validation RMSE = 140 at degree 2
+  under-fitting side: degrees below 2 whose validation RMSE is > 2x the best: [1]
+  over-fitting side : first degree above 2 whose validation RMSE is > 2x the best: 3
+[2026-11-29 10:38:41] ===== STEP A6_charts END | status=OK | 22.7s =====
+
+
+[2026-11-29 10:38:41] ===== STEP A7_fitted_curves START =====
+Saved figure: /content/drive/MyDrive/CVE_PolyReg_Combined/outputs/A_monthly_cve_counts/figures/fitted_curves.png
+
+[FIGURE fitted_curves.png] x = month, y = CVEs per month; dots = actual data (blue train / orange validation / green test); lines = polynomial fits trained on 2017-2022 only; gray band = 2023-2024 forecast region; dashed black = degree 2 refit on train+validation
+  y-axis limits in the picture: 0 to 7998 (anything outside is cut off)
+ degree  pred first train  pred last train  pred first val  pred last val  pred last test  min 2023-24  max 2023-24 first month outside limits
+      1             997.1           2007.2          2021.4         2177.9          2348.6       2021.4       2348.6                       none
+      2            1166.3           2176.3          2205.3         2550.5          2983.5       2205.3       2983.5                       none
+      3            1058.7           2284.0          2332.4         2991.4          4015.3       2332.4       4015.3                       none
+      5            1069.0           2178.6          2181.9         1606.8         -1586.9      -1586.9       2181.9                    2024-08
+      8            1134.4           2204.2          2290.9        13463.5        140251.3       2290.9     140251.3                    2023-10
+     13            1008.7           2369.1          3312.4       508872.4      14139731.8       3312.4   14139731.8                    2023-03
+  actual values: {'first train': 1021, 'last train': 2415, 'first val': 2191, 'last val': 2641, 'last test': 3431} | actual min/max in 2023-24: 2092 / 4999
+[2026-11-29 10:38:43] ===== STEP A7_fitted_curves END | status=OK | 1.8s =====
+
+
+[2026-11-29 10:38:43] ===== STEP A8_equations START =====
+z = (t - 41.5000) / 24.2470   (t = month index, 0 = 2017-01)
+
+--- Degree 1 ---
+count = 1627.2 + 405.031*z
+
+--- Degree 2 ---
+count = 1506.58 + 405.031*z + 120.627*z^2
+
+Condition number of the polynomial design matrix (collinearity):
+  degree  1: 1
+  degree  2: 2.77
+  degree  3: 6.02
+  degree  5: 37.3
+  degree  8: 718
+  degree 13: 1.24e+05
+
+Saved: equations.txt, coefficients_degree2.csv
+[2026-11-29 10:38:44] ===== STEP A8_equations END | status=OK | 0.4s =====
+
+
+[2026-11-29 10:38:44] ===== STEP A9_summary START =====
+Selected polynomial degree (validation RMSE): 2
+
+Test metrics (2024):
+              Model       MSE      RMSE       MAE  MAPE      R2
+      Mean baseline 3.333e+06      1826      1701 49.38   -6.58
+           Degree 1 1.236e+06      1112     899.1 24.51  -1.812
+           Degree 2 7.198e+05     848.4     604.4 15.96 -0.6372
+           Degree 3 5.956e+05     771.7     524.7  13.9 -0.3546
+           Degree 4 9.931e+05     996.5     761.8 20.31  -1.259
+           Degree 5 1.126e+06      1061     824.6 22.08   -1.56
+           Degree 6 5.586e+05     747.4     491.3 13.36 -0.2705
+           Degree 7 1.525e+06      1235     986.8 29.31  -2.469
+           Degree 8 9.708e+06      3116      2271 68.96  -21.08
+           Degree 9 1.237e+06      1112     771.3 20.31  -1.814
+          Degree 10 1.449e+08 1.204e+04      8325 244.7  -328.5
+          Degree 11 2.364e+09 4.862e+04 3.145e+04 934.4   -5376
+          Degree 12 1.208e+09 3.475e+04 2.265e+04 674.5   -2746
+          Degree 13 2.194e+09 4.684e+04 2.735e+04 797.2   -4989
+Ridge d=13 (a=31.6) 5.231e+05     723.2     488.2 13.12 -0.1897
+
+Selected degree on test: predicted vs actual per month
+  month  actual  predicted
+2024-01    2591       2587
+2024-02    2777       2621
+2024-03    3306       2656
+2024-04    3617       2691
+2024-05    4999       2727
+2024-06    3076       2763
+2024-07    3113       2799
+2024-08    2896       2836
+2024-09    2514       2873
+2024-10    3562       2911
+2024-11    4055       2949
+2024-12    3431       2988
+
+[ANALYSIS A1] selected degree on the 2024 test months (exact, unrounded predictions)
+  month  actual  predicted   error  share_of_SSE_pct
+2024-01    2591    2587.11    3.89              0.00
+2024-02    2777    2621.46  155.54              0.28
+2024-03    3306    2656.22  649.78              4.89
+2024-04    3617    2691.39  925.61              9.92
+2024-05    4999    2726.97 2272.03             59.76
+2024-06    3076    2762.96  313.04              1.13
+2024-07    3113    2799.37  313.63              1.14
+2024-08    2896    2836.18   59.82              0.04
+2024-09    2514    2873.40 -359.40              1.50
+2024-10    3562    2911.03  650.97              4.91
+2024-11    4055    2949.07 1105.93             14.16
+2024-12    3431    2987.53  443.47              2.28
+  months with under-prediction (actual > predicted): 11 of 12
+  mean error (actual - predicted): 544.52 | MAE 604.42 | RMSE 848.42
+  largest single contribution: 2024-05 = 59.76% of the test SSE (actual 4999, predicted 2726.97)
+  scaler of the stage-1 models (train only): mean 35.5000, std 20.7826 -> z at t=95: 2.8630, z^8 = 4514, z^13 = 8.682e+05
+  scaler of the stage-2 models (train+val): mean 41.5000, std 24.2470 -> z at t=95: 2.2065
+Saved: extra_analysis.json
+
+Files in /content/drive/MyDrive/CVE_PolyReg_Combined
+  REPORT_PACK_20261128_085059.zip  (2416 KB)
+  data/raw/nvdcve-2.0-2016.json.gz  (5051 KB)
+  data/raw/nvdcve-2.0-2017.json.gz  (7530 KB)
+  data/raw/nvdcve-2.0-2018.json.gz  (8081 KB)
+  data/raw/nvdcve-2.0-2019.json.gz  (9965 KB)
+  data/raw/nvdcve-2.0-2020.json.gz  (13690 KB)
+  data/raw/nvdcve-2.0-2021.json.gz  (16478 KB)
+  data/raw/nvdcve-2.0-2022.json.gz  (18036 KB)
+  data/raw/nvdcve-2.0-2023.json.gz  (19854 KB)
+  data/raw/nvdcve-2.0-2024.json.gz  (24591 KB)
+  data/processed/cve_monthly_counts_all.csv  (2 KB)
+  data/processed/cvss31_metrics.csv  (12973 KB)
+  logs/00_infrastructure.txt  (0 KB)
+  logs/01_environment.txt  (1 KB)
+  logs/02_helpers.txt  (0 KB)
+  logs/03_raw_data.txt  (0 KB)
+  logs/A0_outputs.txt  (0 KB)
+  logs/A3_count_cves.txt  (0 KB)
+  logs/A4_series_split.txt  (2 KB)
+  logs/A5_models.txt  (4 KB)
+  logs/A6_charts.txt  (3 KB)
+  logs/A7_fitted_curves.txt  (2 KB)
+  logs/A8_equations.txt  (1 KB)
+  logs/A9_summary.txt  (3 KB)
+  logs/ALL_STEPS_20261128_085059.txt  (34 KB)
+  logs/ALL_STEPS_20261129_103810.txt  (13 KB)
+  logs/B0_outputs.txt  (0 KB)
+  logs/B3_extract.txt  (0 KB)
+  logs/B4_load_split.txt  (2 KB)
+  logs/B5_models.txt  (2 KB)
+  logs/B6_charts.txt  (2 KB)
+  logs/B7_equations.txt  (3 KB)
+  logs/B8_diagnostics.txt  (3 KB)
+  logs/B9_summary.txt  (3 KB)
+  logs/Z_report_pack.txt  (4 KB)
+  outputs/A_monthly_cve_counts/figures/bar_metrics_test.png  (250 KB)
+  outputs/A_monthly_cve_counts/figures/bar_metrics_validation.png  (271 KB)
+  outputs/A_monthly_cve_counts/figures/fitted_curves.png  (155 KB)
+  outputs/A_monthly_cve_counts/figures/monthly_counts_split.png  (112 KB)
+  outputs/A_monthly_cve_counts/figures/rmse_vs_degree.png  (105 KB)
+  outputs/A_monthly_cve_counts/tables/coefficients_degree2.csv  (0 KB)
+  outputs/A_monthly_cve_counts/tables/equations.txt  (0 KB)
+  outputs/A_monthly_cve_counts/tables/extra_analysis.json  (1 KB)
+  outputs/A_monthly_cve_counts/tables/metrics_all.csv  (5 KB)
+  outputs/B_cvss_scores/figures/bar_metrics_test.png  (155 KB)
+  outputs/B_cvss_scores/figures/bar_metrics_validation.png  (164 KB)
+  outputs/B_cvss_scores/figures/diagnostics_selected_model.png  (148 KB)
+  outputs/B_cvss_scores/figures/rmse_vs_degree.png  (73 KB)
+  outputs/B_cvss_scores/tables/coefficients_degree4.csv  (22 KB)
+  outputs/B_cvss_scores/tables/equations_degree1_and_2.txt  (2 KB)
+  outputs/B_cvss_scores/tables/extra_analysis.json  (1 KB)
+  outputs/B_cvss_scores/tables/metrics_all.csv  (2 KB)
+  report_pack/make_latex_assets.py  (13 KB)
+  report_pack/generated/coef_A_best.tex  (0 KB)
+  report_pack/generated/coef_B_best.tex  (1 KB)
+  report_pack/generated/eq_A_deg1.tex  (0 KB)
+  report_pack/generated/eq_A_deg2.tex  (0 KB)
+  report_pack/generated/eq_B_deg1.tex  (0 KB)
+  report_pack/generated/eq_B_deg2.tex  (1 KB)
+  report_pack/generated/numbers.tex  (6 KB)
+  report_pack/generated/tab_A_test.tex  (1 KB)
+  report_pack/generated/tab_A_train.tex  (1 KB)
+  report_pack/generated/tab_A_validation.tex  (1 KB)
+  report_pack/generated/tab_B_test.tex  (0 KB)
+  report_pack/generated/tab_B_train.tex  (0 KB)
+  report_pack/generated/tab_B_validation.tex  (0 KB)
+  report_pack/generated/tab_env.tex  (0 KB)
+  report_pack/generated/tab_summary.tex  (0 KB)
+  report_pack/generated/figures/A_bar_test.png  (241 KB)
+  report_pack/generated/figures/A_bar_validation.png  (267 KB)
+  report_pack/generated/figures/A_fitted_curves.png  (155 KB)
+  report_pack/generated/figures/A_rmse_vs_degree.png  (105 KB)
+  report_pack/generated/figures/A_series.png  (112 KB)
+  report_pack/generated/figures/B_bar_test.png  (155 KB)
+  report_pack/generated/figures/B_bar_validation.png  (164 KB)
+  report_pack/generated/figures/B_diagnostics.png  (148 KB)
+  report_pack/generated/figures/B_rmse_vs_degree.png  (73 KB)
+[2026-11-29 10:38:45] ===== STEP A9_summary END | status=OK | 0.9s =====
+
+
+[2026-11-29 10:38:45] ===== STEP B0_outputs START =====
+Outputs -> /content/drive/MyDrive/CVE_PolyReg_Combined/outputs/B_cvss_scores
+[2026-11-29 10:38:45] ===== STEP B0_outputs END | status=OK | 0.0s =====
+
+
+[2026-11-29 10:38:45] ===== STEP B3_extract START =====
+Using cached: /content/drive/MyDrive/CVE_PolyReg_Combined/data/processed/cvss31_metrics.csv
+[2026-11-29 10:38:45] ===== STEP B3_extract END | status=OK | 0.0s =====
+
+
+[2026-11-29 10:38:45] ===== STEP B4_load_split START =====
+Loaded: (146690, 11)
+
+Encoding used:
+  attackVector: {'PHYSICAL': 0, 'LOCAL': 1, 'ADJACENT_NETWORK': 2, 'NETWORK': 3}
+  attackComplexity: {'HIGH': 0, 'LOW': 1}
+  privilegesRequired: {'HIGH': 0, 'LOW': 1, 'NONE': 2}
+  userInteraction: {'REQUIRED': 0, 'NONE': 1}
+  scope: {'UNCHANGED': 0, 'CHANGED': 1}
+  confidentialityImpact: {'NONE': 0, 'LOW': 1, 'HIGH': 2}
+  integrityImpact: {'NONE': 0, 'LOW': 1, 'HIGH': 2}
+  availabilityImpact: {'NONE': 0, 'LOW': 1, 'HIGH': 2}
+
+attackVector raw values: {'NETWORK': 103857, 'LOCAL': 37778, 'ADJACENT_NETWORK': 3666, 'PHYSICAL': 1389}
+
+attackComplexity raw values: {'LOW': 139375, 'HIGH': 7315}
+
+privilegesRequired raw values: {'NONE': 79443, 'LOW': 53212, 'HIGH': 14035}
+
+userInteraction raw values: {'NONE': 99765, 'REQUIRED': 46925}
+
+scope raw values: {'UNCHANGED': 118092, 'CHANGED': 28598}
+
+confidentialityImpact raw values: {'HIGH': 79748, 'NONE': 33545, 'LOW': 33397}
+
+integrityImpact raw values: {'HIGH': 67033, 'NONE': 46303, 'LOW': 33354}
+
+availabilityImpact raw values: {'HIGH': 81802, 'NONE': 58807, 'LOW': 6081}
+
+Rows with an unmapped/missing metric (dropped): 0
+Rows used: 146690
+
+Target range: 0.0 to 10.0 | zero scores: 1
+Duplicate CVE ids: 0
+Distinct metric vectors: 1,179 of 146,690 rows (max possible 2,592)
+Vectors that map to more than one score (should be 0): 0
+            Set     N  Mean score
+Train 2019-2022 79037      7.1002
+Validation 2023 30056      7.0361
+      Test 2024 37597      6.8808
+
+Validation rows whose metric vector also occurs in train: 99.40%
+Test rows whose metric vector also occurs in train+val:    99.25%
+(Expected to be high: far fewer distinct vectors than rows. Because the score is a deterministic
+ function of the vector this is not label leakage, but mention it in the report.)
+[2026-11-29 10:38:47] ===== STEP B4_load_split END | status=OK | 1.8s =====
+
+
+[2026-11-29 10:38:47] ===== STEP B5_models START =====
+Zero-score rows excluded from MAPE -> val: 0 | test: 1
+
+Selected degree (lowest validation RMSE): 4
+NOTE: the best degree is the largest one tried. You may extend DEGREES (e.g. [1,2,3,4,5]); degree 5 needs ~1.3 GB RAM.
+
+=== Train ===
+   Model    MSE   RMSE    MAE   MAPE     R2
+Degree 1 0.2302 0.4798 0.3305 5.7204 0.9180
+Degree 2 0.0139 0.1177 0.0754 1.2017 0.9951
+Degree 3 0.0007 0.0269 0.0102 0.1557 0.9997
+Degree 4 0.0002 0.0129 0.0042 0.0663 0.9999
+
+=== Validation ===
+        Model    MSE   RMSE    MAE    MAPE      R2
+Mean baseline 2.9775 1.7256 1.4782 23.5596 -0.0014
+     Degree 1 0.2112 0.4596 0.3145  5.5043  0.9290
+     Degree 2 0.0139 0.1180 0.0779  1.2773  0.9953
+     Degree 3 0.0006 0.0235 0.0093  0.1465  0.9998
+     Degree 4 0.0002 0.0125 0.0041  0.0667  0.9999
+
+=== Test ===
+        Model    MSE   RMSE    MAE    MAPE      R2
+Mean baseline 2.9248 1.7102 1.4539 23.9800 -0.0141
+     Degree 1 0.2425 0.4924 0.3413  5.9849  0.9159
+     Degree 2 0.0212 0.1458 0.0975  1.5818  0.9926
+     Degree 3 0.0018 0.0419 0.0156  0.2385  0.9994
+     Degree 4 0.0008 0.0287 0.0081  0.1255  0.9997
+
+Saved: metrics_all.csv
+
+Validation ranking of polynomial degrees (lowest RMSE first, top 5):
+   Model    RMSE      MAE    MAPE     R2
+Degree 4 0.01252 0.004092 0.06675 0.9999
+Degree 3 0.02346 0.009333  0.1465 0.9998
+Degree 2   0.118  0.07792   1.277 0.9953
+Degree 1  0.4596   0.3145   5.504  0.929
+Selected degree = 4
+[2026-11-29 10:39:06] ===== STEP B5_models END | status=OK | 19.0s =====
+
+
+[2026-11-29 10:39:07] ===== STEP B6_charts START =====
+Saved figure: /content/drive/MyDrive/CVE_PolyReg_Combined/outputs/B_cvss_scores/figures/bar_metrics_validation.png
+
+[FIGURE bar_metrics_validation.png] one bar per model, one panel per metric (Validation set); error panels use a log y-axis, R2 panel is clipped to [-1, 1]
+  MSE   best: Degree 4 = 0.0001567 | worst: Mean baseline = 2.978
+  RMSE  best: Degree 4 = 0.01252 | worst: Mean baseline = 1.726
+  MAE   best: Degree 4 = 0.004092 | worst: Mean baseline = 1.478
+  MAPE  best: Degree 4 = 0.06675 | worst: Mean baseline = 23.56
+  R2    best: Degree 4 = 0.9999 | worst: Mean baseline = -0.001381 | bars drawn at the -1 limit (true value below -1): 0
+  baseline RMSE = 1.726; models with RMSE above the baseline: none
+Saved figure: /content/drive/MyDrive/CVE_PolyReg_Combined/outputs/B_cvss_scores/figures/bar_metrics_test.png
+
+[FIGURE bar_metrics_test.png] one bar per model, one panel per metric (Test set); error panels use a log y-axis, R2 panel is clipped to [-1, 1]
+  MSE   best: Degree 4 = 0.0008222 | worst: Mean baseline = 2.925
+  RMSE  best: Degree 4 = 0.02867 | worst: Mean baseline = 1.71
+  MAE   best: Degree 4 = 0.008067 | worst: Mean baseline = 1.454
+  MAPE  best: Degree 4 = 0.1255 | worst: Mean baseline = 23.98
+  R2    best: Degree 4 = 0.9997 | worst: Mean baseline = -0.01411 | bars drawn at the -1 limit (true value below -1): 0
+  baseline RMSE = 1.71; models with RMSE above the baseline: none
+Saved figure: /content/drive/MyDrive/CVE_PolyReg_Combined/outputs/B_cvss_scores/figures/rmse_vs_degree.png
+
+[FIGURE rmse_vs_degree.png] x = polynomial degree, y = RMSE (log axis); lines = Train / Validation / Test; dashed vertical line = selected degree 4
+Set       Test   Train  Validation  val/train
+Degree                                       
+1       0.4924  0.4798      0.4596     0.9578
+2       0.1458  0.1177       0.118      1.002
+3      0.04192 0.02687     0.02346     0.8731
+4      0.02867 0.01291     0.01252     0.9695
+  lowest validation RMSE = 0.01252 at degree 4
+  under-fitting side: degrees below 4 whose validation RMSE is > 2x the best: [1, 2]
+  over-fitting side : first degree above 4 whose validation RMSE is > 2x the best: none
+[2026-11-29 10:39:14] ===== STEP B6_charts END | status=OK | 7.7s =====
+
+
+[2026-11-29 10:39:15] ===== STEP B7_equations START =====
+
+--- Degree 1: 9 independent terms (of 9 generated) ---
+CVSS = 0.092830 + 0.467014*attackVector + 1.074041*attackComplexity + 0.971352*privilegesRequired + 0.988640*userInteraction + 0.624314*scope + 0.769857*confidentialityImpact + 0.513269*integrityImpact + 0.859840*availabilityImpact
+
+--- Degree 2: 42 independent terms (of 45 generated) ---
+CVSS = 0.782408 + 0.099378*attackVector - 0.233996*attackComplexity + 0.353220*privilegesRequired - 0.425836*userInteraction + 1.058211*scope + 1.002944*confidentialityImpact + 1.124686*integrityImpact + 1.238507*availabilityImpact - 0.095336*attackVector^2 + 0.219272*attackVector*attackComplexity + 0.284212*attackVector*privilegesRequired + 0.282233*attackVector*userInteraction + 0.111235*attackVector*scope + 0.008235*attackVector*confidentialityImpact - 0.000634*attackVector*integrityImpact - 0.004133*attackVector*availabilityImpact + 0.408099*attackComplexity*privilegesRequired + 0.336067*attackComplexity*userInteraction + 0.104076*attackComplexity*scope + 0.018759*attackComplexity*confidentialityImpact + 0.020012*attackComplexity*integrityImpact - 0.001244*attackComplexity*availabilityImpact - 0.236986*privilegesRequired^2 + 0.125438*privilegesRequired*userInteraction - 0.413388*privilegesRequired*scope - 0.005161*privilegesRequired*confidentialityImpact + 0.001582*privilegesRequired*integrityImpact + 0.006895*privilegesRequired*availabilityImpact + 0.038032*userInteraction*scope - 0.009708*userInteraction*confidentialityImpact - 0.014255*userInteraction*integrityImpact + 0.006621*userInteraction*availabilityImpact + 0.069476*scope*confidentialityImpact - 0.072356*scope*integrityImpact + 0.056353*scope*availabilityImpact + 0.372360*confidentialityImpact^2 - 0.401073*confidentialityImpact*integrityImpact - 0.393718*confidentialityImpact*availabilityImpact + 0.300464*integrityImpact^2 - 0.381332*integrityImpact*availabilityImpact + 0.264098*availabilityImpact^2
+
+Selected degree 4: 326 independent terms saved to coefficients_degree4.csv
+Max |pruned-equation prediction - pipeline prediction| on test: 2.6361135496699717e-12
+
+Largest coefficients (by absolute value) of the selected degree:
+                                    term  coefficient
+                                   scope     1.943835
+                privilegesRequired scope    -1.591783
+                         integrityImpact     1.197651
+                   userInteraction scope    -1.106571
+                   confidentialityImpact     0.869060
+                      availabilityImpact     0.849222
+                   scope integrityImpact    -0.717077
+                  attackComplexity scope    -0.630768
+                      attackVector scope    -0.629594
+                      privilegesRequired     0.578448
+  attackComplexity userInteraction scope     0.555261
+         attackVector privilegesRequired     0.514329
+                    availabilityImpact^2     0.489305
+privilegesRequired userInteraction scope     0.459890
+                 confidentialityImpact^2     0.458621
+
+Saved: equations_degree1_and_2.txt
+[2026-11-29 10:39:16] ===== STEP B7_equations END | status=OK | 1.3s =====
+
+
+[2026-11-29 10:39:16] ===== STEP B7b_degree_extension START =====
+Distinct metric vectors: train 863 | train+validation 987
+degree 4: independent terms (train fit / train+val fit) = 326 / 326 | 1s
+  check against the sklearn pipeline (test predictions): max abs difference = 2.64e-12
+degree 5: independent terms (train fit / train+val fit) = 642 / 642 | 3s
+degree 6: independent terms (train fit / train+val fit) = 860 / 972 | 11s
+
+=== Train ===
+   Model  Terms  UniqueVec       MSE      RMSE      MAE      MAPE     R2
+Degree 4    326        863 0.0001667   0.01291 0.004226   0.06628 0.9999
+Degree 5    642        863 2.577e-05  0.005076 0.001237    0.0202      1
+Degree 6    860        863 5.357e-08 0.0002314 1.29e-05 0.0002314      1
+
+=== Validation ===
+   Model  Terms  UniqueVec       MSE    RMSE      MAE    MAPE     R2
+Degree 4    326        863 0.0001567 0.01252 0.004092 0.06675 0.9999
+Degree 5    642        863 0.0002891   0.017 0.002042 0.03738 0.9999
+Degree 6    860        863     14.83   3.851  0.09362    2.24 -3.988
+
+=== Test ===
+   Model  Terms  UniqueVec       MSE    RMSE      MAE    MAPE     R2
+Degree 4    326        987 0.0008222 0.02867 0.008067  0.1255 0.9997
+Degree 5    642        987 0.0006551 0.02559 0.003916 0.06245 0.9998
+Degree 6    972        987      6091   78.05    1.787   38.07  -2111
+
+Lowest validation RMSE among degrees [4, 5, 6]: degree 4 (0.01252)
+Validation RMSE by degree: {4: 0.01252, 5: 0.017, 6: 3.85107}
+Test RMSE by degree      : {4: 0.02867, 5: 0.02559, 6: 78.04789}
+Saved: degree_extension.csv
+[2026-11-29 10:39:31] ===== STEP B7b_degree_extension END | status=OK | 14.7s =====
+
+
+[2026-11-29 10:39:31] ===== STEP B8_diagnostics START =====
+Saved figure: /content/drive/MyDrive/CVE_PolyReg_Combined/outputs/B_cvss_scores/figures/diagnostics_selected_model.png
+Share of test predictions within 0.1 / 0.5 / 1.0 of the true score: ['99.41%', '99.99%', '100.00%']
+Residual mean / std: -0.0004 / 0.0287
+
+[FIGURE diagnostics_selected_model.png] left: actual (x) vs predicted (y) CVSS on the 2024 test set, red dashed line = perfect prediction; right: histogram of residuals (actual - predicted)
+  residual percentiles (1, 5, 25, 50, 75, 95, 99): [-0.0676, -0.0314, -0.0014, 0.0003, 0.0012, 0.0269, 0.0604]
+  correlation(actual, predicted): 0.999857 | max |error|: 3.7959
+  error by actual-score bin:
+                  n  mean_actual  mean_pred  mean_abs_err  max_abs_err
+score_bin                                                             
+(-0.001, 1.0]     1       0.0000     3.7959        3.7959       3.7959
+(1.0, 2.0]        9       1.9444     1.8568        0.0877       0.2764
+(2.0, 3.0]      224       2.5701     2.5796        0.0264       0.1672
+(3.0, 4.0]      595       3.4896     3.4860        0.0197       0.2414
+(4.0, 5.0]     3507       4.5212     4.5190        0.0070       0.3207
+(5.0, 6.0]     8693       5.4584     5.4588        0.0046       0.2486
+(6.0, 7.0]     6753       6.3687     6.3643        0.0078       0.2612
+(7.0, 8.0]     8488       7.5293     7.5354        0.0103       0.5338
+(8.0, 9.0]     4603       8.6608     8.6616        0.0090       0.1416
+(9.0, 10.0]    4724       9.7247     9.7223        0.0075       0.3451
+  residual histogram (bin start, bin end, count): [(-3.796, -3.363, 1), (-3.363, -2.93, 0), (-2.93, -2.497, 0), (-2.497, -2.064, 0), (-2.064, -1.631, 0), (-1.631, -1.198, 0), (-1.198, -0.765, 0), (-0.765, -0.332, 2), (-0.332, 0.101, 37435), (0.101, 0.534, 159)]
+  5 largest errors (feature codes in the order ['attackVector', 'attackComplexity', 'privilegesRequired', 'userInteraction', 'scope', 'confidentialityImpact', 'integrityImpact', 'availabilityImpact'] | actual | predicted):
+    [3, 1, 2, 1, 0, 0, 0, 0] 0.0 3.796
+    [3, 0, 1, 0, 1, 2, 0, 2] 7.7 7.166
+    [3, 1, 2, 1, 1, 2, 0, 2] 10.0 10.345
+    [3, 1, 2, 1, 1, 2, 0, 2] 10.0 10.345
+    [3, 1, 2, 1, 1, 1, 2, 1] 9.9 9.565
+
+[ANALYSIS 1] test rows split by whether their metric vector occurred in train+validation
+  seen    n= 37314  MAE=0.0076  RMSE=0.0195
+  unseen  n=   283  MAE=0.0750  RMSE=0.2426
+  share of the total squared error that comes from unseen vectors: 0.5390
+
+[ANALYSIS 2] rows with C=I=A=None (the CVSS formula returns 0 here: a discontinuity a smooth polynomial cannot follow)
+  in train+validation: 0 | in test: 1
+  test row: actual=0.0, predicted=3.796
+  share of the total squared error: 0.4661
+  metrics with all test rows : {'MSE': 0.0008, 'RMSE': 0.0287, 'MAE': 0.0081, 'MAPE': 0.1255, 'R2': 0.9997}
+  metrics without those rows : {'MSE': 0.0004, 'RMSE': 0.021, 'MAE': 0.008, 'MAPE': 0.1255, 'R2': 0.9998}
+
+[ANALYSIS 3] the 10 metric vectors with the largest squared-error contribution on the test set
+ attackVector  attackComplexity  privilegesRequired  userInteraction  scope  confidentialityImpact  integrityImpact  availabilityImpact  seen   n     sse  share_pct
+            3                 1                   2                1      0                      0                0                   0 False   1 14.4087    46.6109
+            3                 1                   2                0      1                      1                1                   1  True 573  2.6179     8.4686
+            2                 1                   2                1      1                      2                2                   2  True  17  1.1589     3.7490
+            3                 0                   2                1      1                      2                2                   2  True  43  0.8624     2.7899
+            3                 1                   2                1      1                      2                2                   2  True 119  0.6043     1.9550
+            3                 1                   1                1      1                      2                2                   2  True  93  0.5886     1.9041
+            3                 0                   1                0      1                      2                0                   2 False   1  0.2849     0.9217
+            3                 1                   2                1      0                      1                1                   1  True 161  0.2532     0.8190
+            3                 1                   1                0      1                      1                1                   1  True 581  0.2401     0.7766
+            3                 1                   2                1      1                      2                0                   2  True   2  0.2381     0.7703
+  together they account for 68.8% of the total squared error
+Saved: extra_analysis.json
+[2026-11-29 10:39:33] ===== STEP B8_diagnostics END | status=OK | 1.8s =====
+
+
+[2026-11-29 10:39:33] ===== STEP B9_summary START =====
+Selected degree: 4
+
+Test-set metrics (2024):
+        Model    MSE   RMSE    MAE    MAPE      R2
+Mean baseline 2.9248 1.7102 1.4539 23.9800 -0.0141
+     Degree 1 0.2425 0.4924 0.3413  5.9849  0.9159
+     Degree 2 0.0212 0.1458 0.0975  1.5818  0.9926
+     Degree 3 0.0018 0.0419 0.0156  0.2385  0.9994
+     Degree 4 0.0008 0.0287 0.0081  0.1255  0.9997
+
+Files in /content/drive/MyDrive/CVE_PolyReg_Combined
+  REPORT_PACK_20261128_085059.zip  (2416 KB)
+  data/raw/nvdcve-2.0-2016.json.gz  (5051 KB)
+  data/raw/nvdcve-2.0-2017.json.gz  (7530 KB)
+  data/raw/nvdcve-2.0-2018.json.gz  (8081 KB)
+  data/raw/nvdcve-2.0-2019.json.gz  (9965 KB)
+  data/raw/nvdcve-2.0-2020.json.gz  (13690 KB)
+  data/raw/nvdcve-2.0-2021.json.gz  (16478 KB)
+  data/raw/nvdcve-2.0-2022.json.gz  (18036 KB)
+  data/raw/nvdcve-2.0-2023.json.gz  (19854 KB)
+  data/raw/nvdcve-2.0-2024.json.gz  (24591 KB)
+  data/processed/cve_monthly_counts_all.csv  (2 KB)
+  data/processed/cvss31_metrics.csv  (12973 KB)
+  logs/00_infrastructure.txt  (0 KB)
+  logs/01_environment.txt  (1 KB)
+  logs/02_helpers.txt  (0 KB)
+  logs/03_raw_data.txt  (0 KB)
+  logs/A0_outputs.txt  (0 KB)
+  logs/A3_count_cves.txt  (0 KB)
+  logs/A4_series_split.txt  (2 KB)
+  logs/A5_models.txt  (4 KB)
+  logs/A6_charts.txt  (3 KB)
+  logs/A7_fitted_curves.txt  (2 KB)
+  logs/A8_equations.txt  (1 KB)
+  logs/A9_summary.txt  (7 KB)
+  logs/ALL_STEPS_20261128_085059.txt  (34 KB)
+  logs/ALL_STEPS_20261129_103810.txt  (35 KB)
+  logs/B0_outputs.txt  (0 KB)
+  logs/B3_extract.txt  (0 KB)
+  logs/B4_load_split.txt  (2 KB)
+  logs/B5_models.txt  (2 KB)
+  logs/B6_charts.txt  (2 KB)
+  logs/B7_equations.txt  (3 KB)
+  logs/B7b_degree_extension.txt  (2 KB)
+  logs/B8_diagnostics.txt  (5 KB)
+  logs/B9_summary.txt  (3 KB)
+  logs/Z_report_pack.txt  (4 KB)
+  outputs/A_monthly_cve_counts/figures/bar_metrics_test.png  (250 KB)
+  outputs/A_monthly_cve_counts/figures/bar_metrics_validation.png  (271 KB)
+  outputs/A_monthly_cve_counts/figures/fitted_curves.png  (155 KB)
+  outputs/A_monthly_cve_counts/figures/monthly_counts_split.png  (112 KB)
+  outputs/A_monthly_cve_counts/figures/rmse_vs_degree.png  (105 KB)
+  outputs/A_monthly_cve_counts/tables/coefficients_degree2.csv  (0 KB)
+  outputs/A_monthly_cve_counts/tables/equations.txt  (0 KB)
+  outputs/A_monthly_cve_counts/tables/extra_analysis.json  (1 KB)
+  outputs/A_monthly_cve_counts/tables/metrics_all.csv  (5 KB)
+  outputs/B_cvss_scores/figures/bar_metrics_test.png  (163 KB)
+  outputs/B_cvss_scores/figures/bar_metrics_validation.png  (167 KB)
+  outputs/B_cvss_scores/figures/diagnostics_selected_model.png  (148 KB)
+  outputs/B_cvss_scores/figures/rmse_vs_degree.png  (73 KB)
+  outputs/B_cvss_scores/tables/coefficients_degree4.csv  (22 KB)
+  outputs/B_cvss_scores/tables/degree_extension.csv  (1 KB)
+  outputs/B_cvss_scores/tables/equations_degree1_and_2.txt  (2 KB)
+  outputs/B_cvss_scores/tables/extra_analysis.json  (4 KB)
+  outputs/B_cvss_scores/tables/metrics_all.csv  (2 KB)
+  report_pack/make_latex_assets.py  (13 KB)
+  report_pack/generated/coef_A_best.tex  (0 KB)
+  report_pack/generated/coef_B_best.tex  (1 KB)
+  report_pack/generated/eq_A_deg1.tex  (0 KB)
+  report_pack/generated/eq_A_deg2.tex  (0 KB)
+  report_pack/generated/eq_B_deg1.tex  (0 KB)
+  report_pack/generated/eq_B_deg2.tex  (1 KB)
+  report_pack/generated/numbers.tex  (6 KB)
+  report_pack/generated/tab_A_test.tex  (1 KB)
+  report_pack/generated/tab_A_train.tex  (1 KB)
+  report_pack/generated/tab_A_validation.tex  (1 KB)
+  report_pack/generated/tab_B_test.tex  (0 KB)
+  report_pack/generated/tab_B_train.tex  (0 KB)
+  report_pack/generated/tab_B_validation.tex  (0 KB)
+  report_pack/generated/tab_env.tex  (0 KB)
+  report_pack/generated/tab_summary.tex  (0 KB)
+  report_pack/generated/figures/A_bar_test.png  (241 KB)
+  report_pack/generated/figures/A_bar_validation.png  (267 KB)
+  report_pack/generated/figures/A_fitted_curves.png  (155 KB)
+  report_pack/generated/figures/A_rmse_vs_degree.png  (105 KB)
+  report_pack/generated/figures/A_series.png  (112 KB)
+  report_pack/generated/figures/B_bar_test.png  (155 KB)
+  report_pack/generated/figures/B_bar_validation.png  (164 KB)
+  report_pack/generated/figures/B_diagnostics.png  (148 KB)
+  report_pack/generated/figures/B_rmse_vs_degree.png  (73 KB)
+[2026-11-29 10:39:33] ===== STEP B9_summary END | status=OK | 0.0s =====
+
+

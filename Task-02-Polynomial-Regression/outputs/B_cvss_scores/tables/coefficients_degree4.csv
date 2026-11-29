@@ -1,0 +1,327 @@
+term,coefficient
+1,-0.10413060233542329
+attackVector,0.40584511635334575
+attackComplexity,0.39648166827492
+privilegesRequired,0.5784478994891339
+userInteraction,0.32871929181791093
+scope,1.943835373710195
+confidentialityImpact,0.8690598479091426
+integrityImpact,1.1976508928367413
+availabilityImpact,0.8492218139583778
+attackVector^2,-0.07630420158820436
+attackVector attackComplexity,0.42032429188260495
+attackVector privilegesRequired,0.5143290643392981
+attackVector userInteraction,0.1878109436891205
+attackVector scope,-0.6295941971209063
+attackVector confidentialityImpact,-0.05806536973012072
+attackVector integrityImpact,-0.16364200004939292
+attackVector availabilityImpact,0.03256255603079031
+attackComplexity privilegesRequired,-0.03814869031732335
+attackComplexity userInteraction,-0.23668416204106096
+attackComplexity scope,-0.6307677627354497
+attackComplexity confidentialityImpact,-0.05031513764434967
+attackComplexity integrityImpact,-0.1306767434592752
+attackComplexity availabilityImpact,-0.06788008860494282
+privilegesRequired^2,-0.15278821907179715
+privilegesRequired userInteraction,-0.3038671993334354
+privilegesRequired scope,-1.5917834936728084
+privilegesRequired confidentialityImpact,-0.03144916652136018
+privilegesRequired integrityImpact,-0.23078241212136058
+privilegesRequired availabilityImpact,-0.034641633578328515
+userInteraction scope,-1.1065714159832059
+userInteraction confidentialityImpact,0.010174427298990207
+userInteraction integrityImpact,-0.15372886100271055
+userInteraction availabilityImpact,-0.0757458462867685
+scope confidentialityImpact,-0.3576408118385425
+scope integrityImpact,-0.7170771140181204
+scope availabilityImpact,-0.44292072349324446
+confidentialityImpact^2,0.4586209626023969
+confidentialityImpact integrityImpact,0.1250368154244997
+confidentialityImpact availabilityImpact,0.15441546979759896
+integrityImpact^2,0.31500753686479965
+integrityImpact availabilityImpact,0.10168414887828289
+availabilityImpact^2,0.48930500855837805
+attackVector^3,0.011081847001888634
+attackVector^2 attackComplexity,-0.42509976557919393
+attackVector^2 privilegesRequired,-0.38471984764496064
+attackVector^2 userInteraction,-0.24106838616736848
+attackVector^2 scope,0.01740413944005216
+attackVector^2 confidentialityImpact,0.0041093087752798185
+attackVector^2 integrityImpact,0.02492424925803033
+attackVector^2 availabilityImpact,-0.016774441375537325
+attackVector attackComplexity privilegesRequired,0.22484625493451055
+attackVector attackComplexity userInteraction,0.11610170499060653
+attackVector attackComplexity scope,0.40656773831461474
+attackVector attackComplexity confidentialityImpact,0.06075175937031435
+attackVector attackComplexity integrityImpact,0.027179214182462667
+attackVector attackComplexity availabilityImpact,0.05072822193009724
+attackVector privilegesRequired^2,-0.0023544798540869605
+attackVector privilegesRequired userInteraction,0.1924142512286297
+attackVector privilegesRequired scope,0.2642447793087498
+attackVector privilegesRequired confidentialityImpact,0.00863953638436929
+attackVector privilegesRequired integrityImpact,0.043917433229554645
+attackVector privilegesRequired availabilityImpact,0.011789488423922162
+attackVector userInteraction scope,0.41299706190300184
+attackVector userInteraction confidentialityImpact,0.042940981308596846
+attackVector userInteraction integrityImpact,0.04963284213180216
+attackVector userInteraction availabilityImpact,0.027807854687632888
+attackVector scope confidentialityImpact,0.19606485202123733
+attackVector scope integrityImpact,0.2553494373583181
+attackVector scope availabilityImpact,-0.009097570959912434
+attackVector confidentialityImpact^2,0.014227123161057398
+attackVector confidentialityImpact integrityImpact,-0.017665137467383407
+attackVector confidentialityImpact availabilityImpact,-0.004623128022771844
+attackVector integrityImpact^2,0.053296013720334046
+attackVector integrityImpact availabilityImpact,-0.009823796720793726
+attackVector availabilityImpact^2,-0.036088242390029696
+attackComplexity privilegesRequired^2,-0.0025876393186471114
+attackComplexity privilegesRequired userInteraction,0.37532119610147663
+attackComplexity privilegesRequired scope,0.2585672290672941
+attackComplexity privilegesRequired confidentialityImpact,0.01578613113355641
+attackComplexity privilegesRequired integrityImpact,0.09568960923441602
+attackComplexity privilegesRequired availabilityImpact,0.049182660956893914
+attackComplexity userInteraction scope,0.5552608559566787
+attackComplexity userInteraction confidentialityImpact,0.045751577277650404
+attackComplexity userInteraction integrityImpact,0.1055496495098094
+attackComplexity userInteraction availabilityImpact,0.08011632659431528
+attackComplexity scope confidentialityImpact,0.08021761465534363
+attackComplexity scope integrityImpact,0.22395191905616318
+attackComplexity scope availabilityImpact,0.1809644159046615
+attackComplexity confidentialityImpact^2,-0.010338351686583758
+attackComplexity confidentialityImpact integrityImpact,-0.051449474017589
+attackComplexity confidentialityImpact availabilityImpact,-0.03851377733617441
+attackComplexity integrityImpact^2,0.016648362437902298
+attackComplexity integrityImpact availabilityImpact,-0.03297941688269225
+attackComplexity availabilityImpact^2,-0.009410555533544376
+privilegesRequired^2 userInteraction,0.09764576120277833
+privilegesRequired^2 scope,0.30676309164643795
+privilegesRequired^2 confidentialityImpact,0.02847447459988342
+privilegesRequired^2 integrityImpact,0.049205832336410654
+privilegesRequired^2 availabilityImpact,0.011876019273120944
+privilegesRequired userInteraction scope,0.4598903390807683
+privilegesRequired userInteraction confidentialityImpact,0.04995518960666773
+privilegesRequired userInteraction integrityImpact,0.09597191491243169
+privilegesRequired userInteraction availabilityImpact,0.11302956850640877
+privilegesRequired scope confidentialityImpact,0.28019997143053066
+privilegesRequired scope integrityImpact,0.35449795164490033
+privilegesRequired scope availabilityImpact,0.22185325003730746
+privilegesRequired confidentialityImpact^2,0.016532657332677544
+privilegesRequired confidentialityImpact integrityImpact,-0.02844356432669245
+privilegesRequired confidentialityImpact availabilityImpact,-0.07898095340768041
+privilegesRequired integrityImpact^2,0.09254262485324125
+privilegesRequired integrityImpact availabilityImpact,-0.04858908279852543
+privilegesRequired availabilityImpact^2,-0.004947886380917088
+userInteraction scope confidentialityImpact,0.25467228316078877
+userInteraction scope integrityImpact,0.30319643006424046
+userInteraction scope availabilityImpact,0.40223698252082896
+userInteraction confidentialityImpact^2,-0.021146432887958255
+userInteraction confidentialityImpact integrityImpact,-0.0774242328937505
+userInteraction confidentialityImpact availabilityImpact,-0.10475292862107494
+userInteraction integrityImpact^2,0.06940293306012593
+userInteraction integrityImpact availabilityImpact,-0.05790813697387878
+userInteraction availabilityImpact^2,0.0069619476207034015
+scope confidentialityImpact^2,0.14464478784085383
+scope confidentialityImpact integrityImpact,0.3417773806501347
+scope confidentialityImpact availabilityImpact,0.11879400337171023
+scope integrityImpact^2,0.2744157985469616
+scope integrityImpact availabilityImpact,0.38286798450062004
+scope availabilityImpact^2,0.23994070726425065
+confidentialityImpact^2 integrityImpact,-0.16395304511417846
+confidentialityImpact^2 availabilityImpact,-0.13239004573109178
+confidentialityImpact integrityImpact^2,-0.10863590143499077
+confidentialityImpact integrityImpact availabilityImpact,-0.14344203636242775
+confidentialityImpact availabilityImpact^2,-0.13173336909403785
+integrityImpact^2 availabilityImpact,-0.12003022439278097
+integrityImpact availabilityImpact^2,-0.13754713191306367
+attackVector^3 attackComplexity,0.09406732780203758
+attackVector^3 privilegesRequired,0.08215488841848972
+attackVector^3 userInteraction,0.05622070187325362
+attackVector^3 scope,0.017521329466564817
+attackVector^3 confidentialityImpact,-0.0018549271003888146
+attackVector^3 integrityImpact,-0.0004965651317858505
+attackVector^3 availabilityImpact,-0.00035318574680709425
+attackVector^2 attackComplexity privilegesRequired,-0.021315156101752053
+attackVector^2 attackComplexity userInteraction,-0.008778357968785705
+attackVector^2 attackComplexity scope,-0.034149988738242265
+attackVector^2 attackComplexity confidentialityImpact,-0.00034304711092647544
+attackVector^2 attackComplexity integrityImpact,-0.000505969140001325
+attackVector^2 attackComplexity availabilityImpact,-0.0012787036196766355
+attackVector^2 privilegesRequired^2,-0.0007440240663762754
+attackVector^2 privilegesRequired userInteraction,-0.01616282645746482
+attackVector^2 privilegesRequired scope,-0.015211530917740967
+attackVector^2 privilegesRequired confidentialityImpact,0.0009482481082596639
+attackVector^2 privilegesRequired integrityImpact,-0.0029727490070273754
+attackVector^2 privilegesRequired availabilityImpact,-0.0003621739861444928
+attackVector^2 userInteraction scope,-0.03919999823713567
+attackVector^2 userInteraction confidentialityImpact,-0.004966964961102438
+attackVector^2 userInteraction integrityImpact,-0.005854019608547922
+attackVector^2 userInteraction availabilityImpact,-0.0025904838820816067
+attackVector^2 scope confidentialityImpact,-0.028621630684389186
+attackVector^2 scope integrityImpact,-0.01870006016548033
+attackVector^2 scope availabilityImpact,0.0180877640588675
+attackVector^2 confidentialityImpact^2,0.0010519429817406056
+attackVector^2 confidentialityImpact integrityImpact,0.0003571363081094625
+attackVector^2 confidentialityImpact availabilityImpact,0.0015468839359209646
+attackVector^2 integrityImpact^2,-0.00787344386274591
+attackVector^2 integrityImpact availabilityImpact,-3.4725289931203385e-05
+attackVector^2 availabilityImpact^2,0.008558454210870273
+attackVector attackComplexity privilegesRequired^2,-0.011810029312134138
+attackVector attackComplexity privilegesRequired userInteraction,-0.0006552054873163078
+attackVector attackComplexity privilegesRequired scope,-0.09441119930052669
+attackVector attackComplexity privilegesRequired confidentialityImpact,-0.00462952185790344
+attackVector attackComplexity privilegesRequired integrityImpact,-0.0041428662035192035
+attackVector attackComplexity privilegesRequired availabilityImpact,-0.006810798021726953
+attackVector attackComplexity userInteraction scope,-0.07480431175022749
+attackVector attackComplexity userInteraction confidentialityImpact,-0.00518149975961929
+attackVector attackComplexity userInteraction integrityImpact,0.007471650920093803
+attackVector attackComplexity userInteraction availabilityImpact,-0.003600067737839052
+attackVector attackComplexity scope confidentialityImpact,-0.022698395420592793
+attackVector attackComplexity scope integrityImpact,-0.047420660371374344
+attackVector attackComplexity scope availabilityImpact,-0.031462331248057154
+attackVector attackComplexity confidentialityImpact^2,-0.012247773842130494
+attackVector attackComplexity confidentialityImpact integrityImpact,-0.005589285949482159
+attackVector attackComplexity confidentialityImpact availabilityImpact,-0.0036970309675560253
+attackVector attackComplexity integrityImpact^2,0.001456234663552658
+attackVector attackComplexity integrityImpact availabilityImpact,-0.005281737372142464
+attackVector attackComplexity availabilityImpact^2,-0.005720878293057369
+attackVector privilegesRequired^2 userInteraction,-0.033719400718241505
+attackVector privilegesRequired^2 scope,-0.014379064521134688
+attackVector privilegesRequired^2 confidentialityImpact,0.0027764078160270184
+attackVector privilegesRequired^2 integrityImpact,0.0010896102471276425
+attackVector privilegesRequired^2 availabilityImpact,0.0030192160457006983
+attackVector privilegesRequired userInteraction scope,-0.0822658207179628
+attackVector privilegesRequired userInteraction confidentialityImpact,-6.802608939679433e-05
+attackVector privilegesRequired userInteraction integrityImpact,0.00137996232212418
+attackVector privilegesRequired userInteraction availabilityImpact,-0.008528138797262358
+attackVector privilegesRequired scope confidentialityImpact,-0.041040936529071675
+attackVector privilegesRequired scope integrityImpact,-0.04817705847009494
+attackVector privilegesRequired scope availabilityImpact,-0.020322281751191676
+attackVector privilegesRequired confidentialityImpact^2,-0.006497266193929374
+attackVector privilegesRequired confidentialityImpact integrityImpact,0.0008621769846515748
+attackVector privilegesRequired confidentialityImpact availabilityImpact,-0.0005590194590893716
+attackVector privilegesRequired integrityImpact^2,-0.013638784350274213
+attackVector privilegesRequired integrityImpact availabilityImpact,-0.00031717177104698124
+attackVector privilegesRequired availabilityImpact^2,-0.0007922652749446507
+attackVector userInteraction scope confidentialityImpact,-0.03391958072076767
+attackVector userInteraction scope integrityImpact,-0.03492350332928617
+attackVector userInteraction scope availabilityImpact,-0.03341633335771614
+attackVector userInteraction confidentialityImpact^2,-0.00641038699967765
+attackVector userInteraction confidentialityImpact integrityImpact,-0.00022524254809797029
+attackVector userInteraction confidentialityImpact availabilityImpact,-0.0004104779269041292
+attackVector userInteraction integrityImpact^2,-0.014787192864016807
+attackVector userInteraction integrityImpact availabilityImpact,-0.0005819608901526663
+attackVector userInteraction availabilityImpact^2,0.003162476385461077
+attackVector scope confidentialityImpact^2,0.0036837036933535794
+attackVector scope confidentialityImpact integrityImpact,-0.013526597534390339
+attackVector scope confidentialityImpact availabilityImpact,-0.002582338534974832
+attackVector scope integrityImpact^2,-0.02454666033987185
+attackVector scope integrityImpact availabilityImpact,-0.007888665727012332
+attackVector scope availabilityImpact^2,0.007424146922306515
+attackVector confidentialityImpact^2 integrityImpact,0.009756143821786169
+attackVector confidentialityImpact^2 availabilityImpact,-0.0011946423623450941
+attackVector confidentialityImpact integrityImpact^2,-0.0007387783901915135
+attackVector confidentialityImpact integrityImpact availabilityImpact,0.0012913349344363945
+attackVector confidentialityImpact availabilityImpact^2,0.0009340650990248001
+attackVector integrityImpact^2 availabilityImpact,0.001999345803249619
+attackVector integrityImpact availabilityImpact^2,0.004317266294290467
+attackComplexity privilegesRequired^2 userInteraction,-0.09702219710646885
+attackComplexity privilegesRequired^2 scope,0.020391048718395755
+attackComplexity privilegesRequired^2 confidentialityImpact,-0.0013145465768749365
+attackComplexity privilegesRequired^2 integrityImpact,-0.006230058932507138
+attackComplexity privilegesRequired^2 availabilityImpact,-0.004252248826876054
+attackComplexity privilegesRequired userInteraction scope,-0.16931619592302202
+attackComplexity privilegesRequired userInteraction confidentialityImpact,-0.002924541448712674
+attackComplexity privilegesRequired userInteraction integrityImpact,-0.02516858478045661
+attackComplexity privilegesRequired userInteraction availabilityImpact,-0.011126354638261643
+attackComplexity privilegesRequired scope confidentialityImpact,-0.060896026523198185
+attackComplexity privilegesRequired scope integrityImpact,-0.04472510449175352
+attackComplexity privilegesRequired scope availabilityImpact,-0.04592968594580518
+attackComplexity privilegesRequired confidentialityImpact^2,0.0030416748561065132
+attackComplexity privilegesRequired confidentialityImpact integrityImpact,-0.00015970464465096812
+attackComplexity privilegesRequired confidentialityImpact availabilityImpact,-0.0011399549459096547
+attackComplexity privilegesRequired integrityImpact^2,-0.020071274596089816
+attackComplexity privilegesRequired integrityImpact availabilityImpact,-0.0053463529766171886
+attackComplexity privilegesRequired availabilityImpact^2,-0.0028126142795643905
+attackComplexity userInteraction scope confidentialityImpact,-0.04883645999668673
+attackComplexity userInteraction scope integrityImpact,-0.04936437002250538
+attackComplexity userInteraction scope availabilityImpact,-0.10548886534798474
+attackComplexity userInteraction confidentialityImpact^2,-0.009003254305721187
+attackComplexity userInteraction confidentialityImpact integrityImpact,-0.0019113644290982834
+attackComplexity userInteraction confidentialityImpact availabilityImpact,-0.005047887822123887
+attackComplexity userInteraction integrityImpact^2,-0.03685477749028697
+attackComplexity userInteraction integrityImpact availabilityImpact,0.0009296381718312541
+attackComplexity userInteraction availabilityImpact^2,-0.022121752651149004
+attackComplexity scope confidentialityImpact^2,0.013996133058534047
+attackComplexity scope confidentialityImpact integrityImpact,-0.019764473396395626
+attackComplexity scope confidentialityImpact availabilityImpact,0.03763845975116796
+attackComplexity scope integrityImpact^2,-0.030611634880835868
+attackComplexity scope integrityImpact availabilityImpact,-0.025833147218601082
+attackComplexity scope availabilityImpact^2,-0.009342342831905666
+attackComplexity confidentialityImpact^2 integrityImpact,0.019928349718033325
+attackComplexity confidentialityImpact^2 availabilityImpact,0.008842131878789294
+attackComplexity confidentialityImpact integrityImpact^2,0.014241192610371288
+attackComplexity confidentialityImpact integrityImpact availabilityImpact,-0.008260825540672687
+attackComplexity confidentialityImpact availabilityImpact^2,0.017901964544902726
+attackComplexity integrityImpact^2 availabilityImpact,0.013801639804813748
+attackComplexity integrityImpact availabilityImpact^2,0.011731264793886975
+privilegesRequired^2 userInteraction scope,-0.007756681358418855
+privilegesRequired^2 userInteraction confidentialityImpact,-0.006183193078148352
+privilegesRequired^2 userInteraction integrityImpact,-0.005565485166455886
+privilegesRequired^2 userInteraction availabilityImpact,-0.008844248364912974
+privilegesRequired^2 scope confidentialityImpact,-0.022811739837839642
+privilegesRequired^2 scope integrityImpact,-0.05662651976642502
+privilegesRequired^2 scope availabilityImpact,-0.020255755473229067
+privilegesRequired^2 confidentialityImpact^2,-0.012832554242208999
+privilegesRequired^2 confidentialityImpact integrityImpact,-0.000806789713029693
+privilegesRequired^2 confidentialityImpact availabilityImpact,-0.0016320182354871982
+privilegesRequired^2 integrityImpact^2,-0.018995018182570766
+privilegesRequired^2 integrityImpact availabilityImpact,-0.0023053955471917242
+privilegesRequired^2 availabilityImpact^2,-0.001548965484205772
+privilegesRequired userInteraction scope confidentialityImpact,-0.06240355447196756
+privilegesRequired userInteraction scope integrityImpact,-0.09507866973851414
+privilegesRequired userInteraction scope availabilityImpact,-0.07046283963215158
+privilegesRequired userInteraction confidentialityImpact^2,-0.007327965761594973
+privilegesRequired userInteraction confidentialityImpact integrityImpact,-0.009795923210512425
+privilegesRequired userInteraction confidentialityImpact availabilityImpact,-0.0032346124586478953
+privilegesRequired userInteraction integrityImpact^2,-0.02726035196617574
+privilegesRequired userInteraction integrityImpact availabilityImpact,-0.005169834491656672
+privilegesRequired userInteraction availabilityImpact^2,-0.023853886651359762
+privilegesRequired scope confidentialityImpact^2,-0.012883755988528388
+privilegesRequired scope confidentialityImpact integrityImpact,-0.02782265417243624
+privilegesRequired scope confidentialityImpact availabilityImpact,-0.002398712134758136
+privilegesRequired scope integrityImpact^2,-0.005048326914854087
+privilegesRequired scope integrityImpact availabilityImpact,-0.03058772038454048
+privilegesRequired scope availabilityImpact^2,-0.010682383409246585
+privilegesRequired confidentialityImpact^2 integrityImpact,0.004461308211714324
+privilegesRequired confidentialityImpact^2 availabilityImpact,0.021059156251501177
+privilegesRequired confidentialityImpact integrityImpact^2,0.002635648406146947
+privilegesRequired confidentialityImpact integrityImpact availabilityImpact,0.012309534132659845
+privilegesRequired confidentialityImpact availabilityImpact^2,0.011205490576421437
+privilegesRequired integrityImpact^2 availabilityImpact,0.005324500002892668
+privilegesRequired integrityImpact availabilityImpact^2,0.0153466874193465
+userInteraction scope confidentialityImpact^2,-0.00403613852349316
+userInteraction scope confidentialityImpact integrityImpact,-0.052593526928765816
+userInteraction scope confidentialityImpact availabilityImpact,0.003395226015885766
+userInteraction scope integrityImpact^2,-0.011219324800635852
+userInteraction scope integrityImpact availabilityImpact,-0.056359815783570966
+userInteraction scope availabilityImpact^2,-0.04234379117545445
+userInteraction confidentialityImpact^2 integrityImpact,0.028821186019511946
+userInteraction confidentialityImpact^2 availabilityImpact,0.02295946734369214
+userInteraction confidentialityImpact integrityImpact^2,0.004517056315797963
+userInteraction confidentialityImpact integrityImpact availabilityImpact,0.0163781300870533
+userInteraction confidentialityImpact availabilityImpact^2,0.01946743831194181
+userInteraction integrityImpact^2 availabilityImpact,0.012834744346396143
+userInteraction integrityImpact availabilityImpact^2,0.00496842585790408
+scope confidentialityImpact^2 integrityImpact,-0.08169565270998982
+scope confidentialityImpact^2 availabilityImpact,-0.04971615262703434
+scope confidentialityImpact integrityImpact^2,-0.09731495392852164
+scope confidentialityImpact integrityImpact availabilityImpact,-0.017707858295315716
+scope confidentialityImpact availabilityImpact^2,-0.0885119418473952
+scope integrityImpact^2 availabilityImpact,-0.10629475677071595
+scope integrityImpact availabilityImpact^2,-0.09398176162246344
+confidentialityImpact^2 integrityImpact^2,-0.012748589161848095
+confidentialityImpact^2 integrityImpact availabilityImpact,0.04158803555171811
+confidentialityImpact^2 availabilityImpact^2,-0.020418815294532155
+confidentialityImpact integrityImpact^2 availabilityImpact,0.041088768840151724
+confidentialityImpact integrityImpact availabilityImpact^2,0.04623684386934371
+integrityImpact^2 availabilityImpact^2,-0.01359873904198483

@@ -1,0 +1,15 @@
+Features are the ordinal codes:
+  attackVector: {'PHYSICAL': 0, 'LOCAL': 1, 'ADJACENT_NETWORK': 2, 'NETWORK': 3}
+  attackComplexity: {'HIGH': 0, 'LOW': 1}
+  privilegesRequired: {'HIGH': 0, 'LOW': 1, 'NONE': 2}
+  userInteraction: {'REQUIRED': 0, 'NONE': 1}
+  scope: {'UNCHANGED': 0, 'CHANGED': 1}
+  confidentialityImpact: {'NONE': 0, 'LOW': 1, 'HIGH': 2}
+  integrityImpact: {'NONE': 0, 'LOW': 1, 'HIGH': 2}
+  availabilityImpact: {'NONE': 0, 'LOW': 1, 'HIGH': 2}
+
+Degree 1 (9 terms):
+CVSS = 0.092830 + 0.467014*attackVector + 1.074041*attackComplexity + 0.971352*privilegesRequired + 0.988640*userInteraction + 0.624314*scope + 0.769857*confidentialityImpact + 0.513269*integrityImpact + 0.859840*availabilityImpact
+
+Degree 2 (42 terms):
+CVSS = 0.782408 + 0.099378*attackVector - 0.233996*attackComplexity + 0.353220*privilegesRequired - 0.425836*userInteraction + 1.058211*scope + 1.002944*confidentialityImpact + 1.124686*integrityImpact + 1.238507*availabilityImpact - 0.095336*attackVector^2 + 0.219272*attackVector*attackComplexity + 0.284212*attackVector*privilegesRequired + 0.282233*attackVector*userInteraction + 0.111235*attackVector*scope + 0.008235*attackVector*confidentialityImpact - 0.000634*attackVector*integrityImpact - 0.004133*attackVector*availabilityImpact + 0.408099*attackComplexity*privilegesRequired + 0.336067*attackComplexity*userInteraction + 0.104076*attackComplexity*scope + 0.018759*attackComplexity*confidentialityImpact + 0.020012*attackComplexity*integrityImpact - 0.001244*attackComplexity*availabilityImpact - 0.236986*privilegesRequired^2 + 0.125438*privilegesRequired*userInteraction - 0.413388*privilegesRequired*scope - 0.005161*privilegesRequired*confidentialityImpact + 0.001582*privilegesRequired*integrityImpact + 0.006895*privilegesRequired*availabilityImpact + 0.038032*userInteraction*scope - 0.009708*userInteraction*confidentialityImpact - 0.014255*userInteraction*integrityImpact + 0.006621*userInteraction*availabilityImpact + 0.069476*scope*confidentialityImpact - 0.072356*scope*integrityImpact + 0.056353*scope*availabilityImpact + 0.372360*confidentialityImpact^2 - 0.401073*confidentialityImpact*integrityImpact - 0.393718*confidentialityImpact*availabilityImpact + 0.300464*integrityImpact^2 - 0.381332*integrityImpact*availabilityImpact + 0.264098*availabilityImpact^2
