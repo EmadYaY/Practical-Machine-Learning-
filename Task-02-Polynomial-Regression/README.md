@@ -8,6 +8,10 @@ The following report is provided as a reference for this assignment:
 
 [View the Reference Report (Google Drive)](https://drive.google.com/file/d/1yAF7qt2pRg7fQrUhiz-LhpZZaWgVrUTm/)
 
+My CVEs:
+[CVE-2024-5598](https://www.cve.org/CVERecord?id=CVE-2024-5598)
+[Wordfence](https://www.wordfence.com/threat-intel/vulnerabilities/researchers/emad)
+
 
 Polynomial regression applied to the National Vulnerability Database (NVD) in two experiments: **Part A** predicts the number of CVEs published per month from the month index (one feature, noisy trend, degrees 1-13 plus Ridge), and **Part B** predicts the CVSS 3.1 base score from the eight base metrics (146,690 CVEs, degrees 1-4, with 5-6 checked separately). MSE, RMSE, MAE, MAPE and R² are reported for train, validation and test, together with bar charts and the coefficients of the fitted equations.
 
