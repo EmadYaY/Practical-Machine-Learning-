@@ -39,6 +39,7 @@ outputs/A_monthly_cve_counts/            figures/ and tables/ of Part A
 outputs/B_cvss_scores/                   figures/ and tables/ of Part B
 logs/ALL_STEPS_20261129_103810.txt       master log of the run shown in the notebook
 tools/make_latex_assets.py               turns the outputs into LaTeX tables, equations and number macros
+tools/cvss_demo.py                       exact CVSS 3.1 formula vs. my degree-4 model, using only the saved coefficients
 report/report_task02_fa.pdf              the report (Persian, LaTeX)
 ```
 

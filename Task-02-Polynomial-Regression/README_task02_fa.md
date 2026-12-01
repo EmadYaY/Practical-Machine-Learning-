@@ -39,6 +39,7 @@ outputs/A_monthly_cve_counts/            figures/ و tables/ بخش A
 outputs/B_cvss_scores/                   figures/ و tables/ بخش B
 logs/ALL_STEPS_20261129_103810.txt       لاگ یکجای اجرای نمایش‌داده‌شده در نوتبوک
 tools/make_latex_assets.py               خروجی‌ها را به جدول و معادله و ماکروی عدد لاتک تبدیل می‌کند
+tools/cvss_demo.py                       فرمول دقیق CVSS 3.1 در برابر مدل درجه ۴ من، فقط با ضریب‌های ذخیره‌شده
 report/report_task02_fa.pdf              گزارش (فارسی، لاتک)
 ```
 
